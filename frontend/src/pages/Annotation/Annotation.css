@@ -489,20 +489,6 @@
   border-color: var(--warning);
 }
 
-.box-link__empty {
-  display: inline-grid;
-  width: 18px;
-  height: 18px;
-  margin: 0 0 12px;
-  place-items: center;
-  border: 1px solid var(--danger);
-  border-radius: 50%;
-  color: var(--danger);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: help;
-}
-
 .box-link small.box-link__differs {
   color: var(--warning);
 }
