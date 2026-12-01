@@ -37,7 +37,8 @@ export function BoxLink({ type, object, sets, taken, onLink, onShow }: Props) {
   }
 
   if (options.length === 0 && !object.box) {
-    return <p className="box-link box-link--empty">Caixa: nenhuma caixa {(type.box_labels ?? []).map((label) => label.label).join(' / ')} nesta imagem.</p>
+    const message = `Caixa: nenhuma caixa ${(type.box_labels ?? []).map((label) => label.label).join(' / ')} nesta imagem.`
+    return <span aria-label={message} className="box-link__empty" role="img" title={message}>!</span>
   }
   return (
     <div className={value === 'lost' ? 'box-link box-link--lost' : 'box-link'}>

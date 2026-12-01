@@ -151,7 +151,12 @@ export function formFromImage(profile: AnnotationProfile, image: ImageDetail): A
     objects = (image.objects ?? []).flatMap((object: AnnotationObject) => {
       const type = types.find((t) => t.key === object.type)
       if (!type) return [] // tipo que o perfil não tem mais: o backend recusaria
-      return [{ type: type.key, values: valuesFrom(type.fields, object.fields, false), box: object.box }]
+      const values = valuesFrom(type.fields, object.fields, false)
+      const plateCategory = type.fields.find((field) => field.key === 'plate_category')
+      if (plateCategory && isEmpty(values.plate_category)) {
+        values.plate_category = initialValue(plateCategory)
+      }
+      return [{ type: type.key, values, box: object.box }]
     })
   }
   objects.forEach((object) => guessPlateType(object.values))
